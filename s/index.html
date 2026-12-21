@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairHands: home services at a fair price</title>
+<meta name="description" content="Find trusted workers near you, or find work. Agree a fair price in the app.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FairHands">
+<meta property="og:title" content="FairHands: home services at a fair price">
+<meta property="og:description" content="Find trusted workers near you, or find work. Agree a fair price in the app.">
+<meta property="og:image" content="https://fairhandsapp.github.io/s/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#F3F8F5;color:#14181F;font:17px/1.5 system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:440px;margin:0 auto;padding:40px 20px;text-align:center}
+img{width:88px;height:88px;border-radius:20px}
+h1{font-size:24px;line-height:1.25;margin:20px 0 8px}
+p{margin:0 0 8px}
+.go{display:block;margin:24px 0 20px;padding:15px 18px;border-radius:14px;background:#0B7A5B;color:#fff;font-weight:700;text-decoration:none}
+.go:focus-visible{outline:3px solid #14181F;outline-offset:3px}
+.ur{font-size:18px;line-height:1.9;border-top:1px solid #D5E3DC;margin-top:20px;padding-top:16px}
+small{display:block;color:#4B5563;font-size:14px;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+<img src="icon.png" alt="FairHands">
+<h1 id="h">Opening FairHands</h1>
+<p id="p">If nothing happens, tap the button.</p>
+<a class="go" id="go" rel="noreferrer" href="https://play.google.com/store/apps/details?id=com.kaam.app">Open in FairHands</a>
+<p id="again">No app yet? The button takes you to Google Play. After installing, tap the shared link again.</p>
+<div class="ur" lang="ur" dir="rtl">
+<p>اگر ایپ خود نہ کھلے تو بٹن دبائیں۔ ایپ نہیں ہے تو Google Play سے انسٹال کریں، پھر وہی لنک دوبارہ کھولیں۔</p>
+</div>
+</main>
+<script>
+// Phones with the app never see this page: Android opens the app directly from the link.
+// It is seen only without the app, or inside Facebook/Instagram's own browser. There it asks
+// Android for the app and falls back to Google Play. Nothing is stored or sent anywhere.
+(function () {
+  var play = 'https://play.google.com/store/apps/details?id=com.kaam.app';
+  var m = /[?&](job|provider)=([A-Za-z0-9_-]{4,100})(?:&|$)/.exec(location.search);
+  if ((location.search.match(/[?&](job|provider)=/gi) || []).length !== 1) m = null;
+  var go = document.getElementById('go'), set = function (id, text) { document.getElementById(id).textContent = text; };
+  if (!/Android/i.test(navigator.userAgent)) {
+    set('h', m && m[1] === 'provider' ? 'Someone shared a provider with you' : m ? 'Someone shared a job with you' : 'FairHands');
+    set('p', 'FairHands is on Android phones for now. Open this link on an Android phone.');
+    set('again', ''); set('go', 'See FairHands on Google Play');
+    return;
+  }
+  if (!m) { location.replace(play); return; }
+  var link = 'intent://fairhandsapp.github.io/s/?' + m[1] + '=' + m[2]
+    + '#Intent;scheme=https;package=com.kaam.app;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+  go.href = link;
+  location.href = link;
+})();
+</script>
+</body>
+</html>
