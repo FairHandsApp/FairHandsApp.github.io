@@ -1,0 +1,15 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.kaam.app",
+      "sha256_cert_fingerprints": [
+        "B4:06:55:9C:FD:E2:4D:7F:4A:2E:72:86:4F:DA:AD:2F:89:60:D0:A4:72:17:90:DC:C0:E3:7A:A9:A2:98:2D:BF",
+        "BB:D8:6D:1B:45:7B:41:D9:C1:78:6C:8E:84:C8:E3:69:65:4A:D6:3A:CF:F4:DE:41:61:C7:0C:A0:51:FF:AD:E5",
+        "37:43:94:5C:A0:41:A0:AC:70:59:85:BA:DE:7F:26:E5:C7:FB:ED:53:10:2B:C1:D7:C2:CE:6A:A5:25:1E:54:B4",
+        "D5:3A:1E:CE:21:F5:B6:70:71:92:28:78:8B:8E:4B:EE:61:6E:E8:7E:C7:0C:93:40:51:03:75:C7:28:BC:38:F8"
+      ]
+    }
+  }
+]
